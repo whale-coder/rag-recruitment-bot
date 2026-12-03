@@ -1,4 +1,4 @@
-# RAG-recruitment-robert
+# RAG Recruitment Bot
 
 基于本地 RAG 知识库的钉钉招聘智能问答机器人。
 
@@ -48,8 +48,8 @@ candidates.csv（候选人状态记录）
 ### 安装
 
 ```bash
-git clone https://github.com/whale-coder/RAG-recruitment-robert.git
-cd RAG-recruitment-robert
+git clone https://github.com/whale-coder/rag-recruitment-bot.git
+cd rag-recruitment-bot
 python -m venv venv
 venv\Scripts\activate        # Windows
 pip install -r requirements.txt
