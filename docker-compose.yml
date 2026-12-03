@@ -1,0 +1,38 @@
+services:
+
+  # ========== 容器1：问答服务 ==========
+  kb-agent:
+    build: .                        # 用当前目录的 Dockerfile 构建
+    image: kb-agent:arm64           # 构建出的镜像名
+    container_name: kb-agent
+    network_mode: host              # 用宿主机网络：代码里的 127.0.0.1:8000 直接可用，不改代码
+    mem_limit: 1536m                # 内存上限 1.5G（宿主机总共 3.8G，必须限）
+    environment:
+      - HF_HOME=/models
+      - HF_HUB_OFFLINE=1
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./models:/models                            # 模型缓存（不进镜像）
+      - ./chroma_kb:/app/chroma_kb                  # 知识库向量数据（持久化）
+      - ./candidates.csv:/app/candidates.csv        # 应聘者状态表（持久化）
+    restart: unless-stopped         # 崩溃/重启自动拉起
+    healthcheck:                    # 探测 /health 是否真的就绪
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s             # 首次加载模型慢，给 90 秒宽限
+
+  # ========== 容器2：钉钉机器人 ==========
+  kb-robot:
+    image: kb-agent:arm64           # 复用同一个镜像
+    container_name: kb-robot
+    command: ["python", "send_robot_agent.py"]  # 改启动命令为机器人
+    network_mode: host
+    mem_limit: 512m                 # 机器人很轻，512M 足够
+    environment:
+      - TZ=Asia/Shanghai
+    depends_on:
+      kb-agent:
+        condition: service_healthy  # 等问答服务健康后再启动
+    restart: unless-stopped

@@ -1,0 +1,19 @@
+# 密钥与本地配置（复制 kb_config.example.py 后生成）
+kb_config.py
+.env
+
+# 业务数据（不属于开源范围）
+candidates.csv
+kb_docs/
+chroma_kb/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# 编辑器 / 本地工具
+.idea/
+.vscode/
+backup/
+.workbuddy/

@@ -1,0 +1,20 @@
+# ===== Web 服务（问答服务用）=====
+fastapi==0.159.1              # agent_server.py 的 Web 框架
+uvicorn==0.54.0               # 运行 FastAPI 的服务器
+pydantic==2.14.1              # FastAPI 参数校验底座（版本与 fastapi 匹配）
+
+# ===== 调 DeepSeek =====
+openai==3.36.1                # 用 openai 库连 DeepSeek 接口
+
+# ===== HTTP 请求 =====
+requests                      # 钉钉机器人调问答服务用
+
+# ===== 知识库 =====
+chromadb==1.5.9               # 向量库，版本必须=本地，否则读不了 chroma_kb
+sentence-transformers==6.2.0  # 加载 bge 中文向量模型
+pypdf==6.21.2                 # 读 PDF（ingest.py 入库用）
+torch==2.9.1                  # ARM 版上限（本地 2.14.1 是 Windows x86 版，ARM 没有）
+
+# ===== 钉钉 =====
+alibabacloud-dingtalk         # 钉钉官方 SDK
+dingtalk-stream               # 钉钉 Stream 长连接（机器人收消息）

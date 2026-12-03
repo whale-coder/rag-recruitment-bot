@@ -1,0 +1,10 @@
+venv                # Windows 虚拟环境（几百MB，Linux 用不了）
+__pycache__         # Python 编译缓存
+logs                # 日志目录（部署后才会有）
+chroma_kb           # 知识库数据 → 走 volumes 挂载，不进镜像
+backup              # 备份目录
+.workbuddy          # 工具数据
+*.ipynb             # 笔记本文件
+.git                # Git 版本历史
+*.zip               # 压缩包（备份 zip）
+candidates.csv      # 状态表 → 走挂载，用宿主机那份
